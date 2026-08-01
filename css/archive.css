@@ -1,0 +1,79 @@
+body:has(.archive) .topbar {
+  background: transparent;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+
+body:has(.archive) .topbar__nav {
+  pointer-events: auto;
+}
+
+.archive__title {
+  top: 38%;
+  left: 2.5rem;
+  max-width: 11rem;
+  padding: 0;
+  transform: translateY(-50%);
+  animation: none;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.archive__note {
+  position: fixed;
+  top: 64%;
+  right: 2.5rem;
+  z-index: 10;
+  max-width: 14rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.archive__note-text {
+  font-size: 0.5625rem;
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.archive {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#archive-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#archive-canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  .archive__title {
+    top: auto;
+    bottom: 7rem;
+    left: 2rem;
+    max-width: 9rem;
+    transform: none;
+    font-size: 0.6875rem;
+  }
+
+  .archive__note {
+    top: auto;
+    bottom: 2.5rem;
+    right: 2rem;
+    max-width: 12rem;
+    transform: none;
+  }
+
+  .archive__note-text {
+    font-size: 0.5rem;
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Outline</title>
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/4442ed0782cdc0ca2046d2e2aa26eb63?family=AirSpace-Light+Light" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/outline.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="topbar__nav" aria-label="Main">
+        <a href="index.html" class="topbar__link">Research Foundation</a>
+        <a href="concepts.html" class="topbar__link">Concepts</a>
+        <a href="community-of-practice.html" class="topbar__link">Community of Practice</a>
+        <a href="historical-lineage.html" class="topbar__link">Historical Lineage</a>
+        <a href="methods.html" class="topbar__link">Methods</a>
+        <a href="archive.html" class="topbar__link">Archive</a>
+        <a href="project-outline.html" class="topbar__link topbar__link--active">Project Outline</a>
+      </nav>
+    </header>
+
+    <main class="outline">
+      <canvas id="outline-canvas" aria-label="Rotating sphere of project outline terms"></canvas>
+    </main>
+
+    <script src="js/site-nav.js"></script>
+    <script type="module" src="js/outline-sphere.js"></script>
+  </body>
+</html>

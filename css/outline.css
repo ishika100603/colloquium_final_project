@@ -1,0 +1,26 @@
+body:has(.outline) .topbar {
+  background: transparent;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+
+body:has(.outline) .topbar__nav {
+  pointer-events: auto;
+}
+
+.outline {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#outline-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#outline-canvas:active {
+  cursor: grabbing;
+}

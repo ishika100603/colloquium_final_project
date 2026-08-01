@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archive</title>
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/4442ed0782cdc0ca2046d2e2aa26eb63?family=AirSpace-Light+Light" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/archive.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="topbar__nav" aria-label="Main">
+        <a href="index.html" class="topbar__link">Research Foundation</a>
+        <a href="concepts.html" class="topbar__link">Concepts</a>
+        <a href="community-of-practice.html" class="topbar__link">Community of Practice</a>
+        <a href="historical-lineage.html" class="topbar__link">Historical Lineage</a>
+        <a href="methods.html" class="topbar__link">Methods</a>
+        <a href="archive.html" class="topbar__link topbar__link--active">Archive</a>
+        <a href="project-outline.html" class="topbar__link">Project Outline</a>
+      </nav>
+    </header>
+
+    <main class="archive">
+      <h1 class="title archive__title">This is where it starts.</h1>
+      <aside class="archive__note" aria-label="About the archive">
+        <p class="archive__note-text">
+          Every piece here is personal work of mine. I'm feeding it in as training data,
+          and it goes into the archive alongside everything the model generates using it.
+          From here on, each new generated piece is inspired by one or more pieces
+          already sitting in the archive, whether that's original work of mine or
+          something the model made using it. Over time, the archive holds all of it,
+          mine and generated, and each new piece owes something to whatever came before it.
+        </p>
+      </aside>
+      <canvas id="archive-canvas" aria-label="Rotating sphere of architectural sketches"></canvas>
+    </main>
+
+    <script src="js/site-nav.js"></script>
+    <script type="module" src="js/archive-sphere.js"></script>
+  </body>
+</html>
