@@ -13,7 +13,7 @@ body:has(.archive) .topbar__nav {
   top: 38%;
   left: 2.5rem;
   z-index: 10;
-  max-width: 14rem;
+  max-width: 17rem;
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -42,10 +42,10 @@ body:has(.archive) .topbar__nav {
 }
 
 .archive__note-text {
-  font-size: 0.5625rem;
+  font-size: clamp(0.75rem, 0.95vw, 0.875rem);
   font-weight: 300;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
   text-align: left;
   color: rgba(255, 255, 255, 0.45);
 }
@@ -79,7 +79,7 @@ body:has(.archive) .topbar__nav {
     top: auto;
     bottom: 7rem;
     left: 2rem;
-    max-width: 12rem;
+    max-width: 15rem;
     transform: none;
   }
 
@@ -89,6 +89,6 @@ body:has(.archive) .topbar__nav {
   }
 
   .archive__note-text {
-    font-size: 0.5rem;
+    font-size: 0.6875rem;
   }
 }
