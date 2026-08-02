@@ -1,26 +1,51 @@
-body:has(.outline) .topbar {
-  background: transparent;
-  border-bottom-color: transparent;
-  pointer-events: none;
-}
-
-body:has(.outline) .topbar__nav {
-  pointer-events: auto;
+body.outline-page {
+  overflow: hidden;
 }
 
 .outline {
   position: fixed;
   inset: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--page-top-offset) + var(--page-margin)) var(--page-margin) var(--page-margin);
+  box-sizing: border-box;
 }
 
-#outline-canvas {
-  display: block;
+.outline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 42rem;
   width: 100%;
-  height: 100%;
-  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
 }
 
-#outline-canvas:active {
-  cursor: grabbing;
+.outline__item {
+  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+@media (max-width: 640px) {
+  body.outline-page {
+    overflow: auto;
+  }
+
+  .outline {
+    position: relative;
+    inset: auto;
+    min-height: 100dvh;
+    align-items: flex-start;
+    padding-top: calc(var(--page-top-offset) + var(--page-margin));
+  }
+
+  .outline__list {
+    gap: 1.75rem;
+  }
 }

@@ -38,7 +38,7 @@ body.concepts-page {
   gap: 3.75rem;
   width: 100%;
   min-height: var(--content-height);
-  align-items: start;
+  align-items: stretch;
   overflow: visible;
 }
 
@@ -49,19 +49,21 @@ body.concepts-page {
   min-height: var(--content-height);
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 1rem;
 }
 
 .concepts__figure img {
   display: block;
-  width: 100%;
+  width: 85%;
+  max-width: 85%;
   height: auto;
 }
 
-.concepts__figure--virtuosity {
-  max-width: 78%;
-  margin-left: 1.5rem;
+.concepts__figure--virtuosity img {
+  width: 66%;
+  max-width: 66%;
 }
 
 .concepts__copy {

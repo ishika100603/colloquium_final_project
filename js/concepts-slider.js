@@ -12,6 +12,7 @@ const scheduleProjectionUpdate = window.PageProjections.init({
   figureSelector: ".concepts__figure",
   projectionClass: "concepts__projection",
   layout: "horizontal",
+  mode: "box",
 });
 
 function goTo(index) {

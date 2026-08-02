@@ -82,6 +82,25 @@ window.PageProjections = {
       ];
     }
 
+    function buildTextBoxSegments(slide) {
+      const copy = slide.querySelector(copySelector);
+      if (!copy) return [];
+
+      const text = boxRelativeTo(slide, copy);
+      const figure = slide.querySelector(figureSelector);
+      const imageTarget = figure?.querySelector("img") || figure;
+      const image = imageTarget ? boxRelativeTo(slide, imageTarget) : text;
+      const top = image.top;
+      const bottom = image.bottom;
+
+      return [
+        [text.left, top, text.right, top],
+        [text.right, top, text.right, bottom],
+        [text.left, bottom, text.right, bottom],
+        [text.left, top, text.left, bottom],
+      ];
+    }
+
     function buildSegments(slide, slideIndex, layout) {
       const copy = slide.querySelector(copySelector);
       const figure = slide.querySelector(figureSelector);
@@ -198,7 +217,11 @@ window.PageProjections = {
         svg.setAttribute("height", String(height));
 
         const segments =
-          mode === "simple" ? buildSimpleSegments(slide) : buildSegments(slide, index, layout);
+          mode === "simple"
+            ? buildSimpleSegments(slide)
+            : mode === "box"
+              ? buildTextBoxSegments(slide)
+              : buildSegments(slide, index, layout);
         svg.replaceChildren(...segments.map(([x1, y1, x2, y2]) => createLine(x1, y1, x2, y2)));
       });
     }
