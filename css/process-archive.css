@@ -7,11 +7,13 @@ body.process-archive-page {
 
 .process-archive {
   --process-thumb: clamp(4.5rem, 7vw, 6.25rem);
-  --process-row-gap: clamp(3.5rem, 8vh, 6rem);
+  /* Match space-evenly column spacing for 3 thumbnails per row */
+  --process-col-gap: calc((100vw - 3 * var(--process-thumb)) / 4);
+  --process-row-gap: var(--process-col-gap);
 
   width: 100%;
   min-height: 100vh;
-  padding: calc(3.6rem + 2rem) 0 5rem;
+  padding: calc(3.6rem + var(--process-col-gap)) 0 var(--process-col-gap);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
