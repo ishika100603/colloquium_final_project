@@ -1,15 +1,35 @@
-const imageNumbers = [
-  // Sketches
-  108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133,
-  // Plans and sections
-  134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144,
-  // Abstracts
-  43, 49, 61, 64, 67, 68, 69, 71, 72, 75, 79, 80, 83, 84, 85, 86, 87, 89, 90, 95, 96, 101, 102,
-  // Realistic
-  33, 38, 39, 40, 41, 42, 50, 52, 53, 59, 60, 62, 63, 65, 66, 70, 73, 74, 81, 82, 91, 93, 104, 105, 107,
-  // Sculptural
-  31, 32, 34, 35, 36, 45, 46, 47, 48, 51, 57, 58, 76, 77, 78, 88, 92, 94, 97, 98, 99, 100, 103, 106, 145, 146,
+const IMAGE_GROUPS = [
+  {
+    category: "sketches",
+    numbers: [
+      108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133,
+      134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144,
+    ],
+  },
+  {
+    category: "abstract",
+    numbers: [43, 49, 64, 67, 68, 69, 71, 72, 75, 79, 80, 83, 84, 85, 86, 87, 89, 90, 95, 96, 101, 102],
+  },
+  {
+    category: "realistic",
+    numbers: [39, 40, 41, 42, 50, 52, 53, 59, 60, 63, 65, 66, 70, 73, 74, 81, 82, 91, 93, 104, 105, 107],
+  },
+  {
+    category: "relief",
+    numbers: [31, 32, 34, 35, 36, 45, 46, 47, 48, 51, 57, 58, 76, 77, 78, 88, 92, 94, 97, 98, 99, 100, 103, 106, 145, 146],
+  },
 ];
+
+const categoryByNumber = new Map();
+IMAGE_GROUPS.forEach(({ category, numbers }) => {
+  numbers.forEach((number) => categoryByNumber.set(number, category));
+});
+
+const imageNumbers = IMAGE_GROUPS.flatMap((group) => group.numbers);
+
+function getCategory(number) {
+  return categoryByNumber.get(number) || "sketches";
+}
 
 const SLOT_VARIANTS = {
   2: [
@@ -326,6 +346,12 @@ function createCell(number, index, position, canvasWidth, canvasHeight, itemHeig
   img.draggable = false;
 
   figure.appendChild(img);
+
+  const dot = document.createElement("span");
+  dot.className = `methods__dot methods__dot--${getCategory(number)}`;
+  dot.setAttribute("aria-hidden", "true");
+  figure.appendChild(dot);
+
   cell.appendChild(label);
   cell.appendChild(figure);
   return cell;

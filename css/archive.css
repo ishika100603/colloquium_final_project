@@ -8,25 +8,37 @@ body:has(.archive) .topbar__nav {
   pointer-events: auto;
 }
 
-.archive__title {
+.archive__intro {
+  position: fixed;
   top: 38%;
   left: 2.5rem;
-  max-width: 11rem;
-  padding: 0;
-  transform: translateY(-50%);
-  animation: none;
-  opacity: 1;
-  pointer-events: none;
-}
-
-.archive__note {
-  position: fixed;
-  top: 64%;
-  right: 2.5rem;
   z-index: 10;
   max-width: 14rem;
   transform: translateY(-50%);
   pointer-events: none;
+}
+
+.archive__title {
+  position: static;
+  top: auto;
+  left: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  transform: none;
+  animation: none;
+  opacity: 1;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.archive__note {
+  position: static;
+  top: auto;
+  right: auto;
+  max-width: none;
+  transform: none;
 }
 
 .archive__note-text {
@@ -34,7 +46,7 @@ body:has(.archive) .topbar__nav {
   font-weight: 300;
   line-height: 1.7;
   letter-spacing: 0.03em;
-  text-align: right;
+  text-align: left;
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -42,6 +54,13 @@ body:has(.archive) .topbar__nav {
   position: fixed;
   inset: 0;
   z-index: 1;
+}
+
+#archive-word-belt {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
 
 #archive-canvas {
@@ -56,21 +75,17 @@ body:has(.archive) .topbar__nav {
 }
 
 @media (max-width: 640px) {
-  .archive__title {
+  .archive__intro {
     top: auto;
     bottom: 7rem;
     left: 2rem;
-    max-width: 9rem;
-    transform: none;
-    font-size: 0.6875rem;
-  }
-
-  .archive__note {
-    top: auto;
-    bottom: 2.5rem;
-    right: 2rem;
     max-width: 12rem;
     transform: none;
+  }
+
+  .archive__title {
+    margin-bottom: 0.85rem;
+    font-size: 0.6875rem;
   }
 
   .archive__note-text {

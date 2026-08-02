@@ -174,3 +174,32 @@ body {
     opacity: 1;
   }
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 130, 130, 0.72) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(130, 130, 130, 0.72);
+  border: none;
+  border-radius: 0;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.82);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

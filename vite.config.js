@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         archive: resolve(__dirname, "archive.html"),
+        processArchive: resolve(__dirname, "process-archive.html"),
         concepts: resolve(__dirname, "concepts.html"),
         methods: resolve(__dirname, "methods.html"),
         outline: resolve(__dirname, "project-outline.html"),

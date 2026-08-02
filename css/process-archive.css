@@ -1,0 +1,70 @@
+body.process-archive-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
+  height: auto;
+}
+
+.process-archive {
+  --process-thumb: clamp(4.5rem, 7vw, 6.25rem);
+  --process-row-gap: clamp(3.5rem, 8vh, 6rem);
+
+  width: 100%;
+  min-height: 100vh;
+  padding: calc(3.6rem + 2rem) 0 5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--process-row-gap);
+}
+
+.process-archive__row {
+  position: relative;
+  width: 100%;
+}
+
+.process-archive__projection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.process-archive__projection line {
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5 3.5;
+}
+
+.process-archive__projection rect {
+  fill: rgba(255, 255, 255, 0.68);
+}
+
+.process-archive__track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.process-archive__cell {
+  margin: 0;
+  width: var(--process-thumb);
+  height: var(--process-thumb);
+  flex: 0 0 var(--process-thumb);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.process-archive__cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}

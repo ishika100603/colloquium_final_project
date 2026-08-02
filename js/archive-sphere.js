@@ -9,7 +9,8 @@ const SKETCH_OVERRIDES = {
 };
 
 function sketchNumberFromUrl(url) {
-  return Number(url.match(/sketch-(\d+)/)[1]);
+  const match = String(url).match(/sketch-(\d+)/);
+  return match ? Number(match[1]) : 0;
 }
 
 function sketchOverride(url) {
@@ -20,7 +21,8 @@ const SKETCH_COUNT = 26;
 
 function sketchUrl(index) {
   const id = String(index).padStart(2, "0");
-  return new URL(`../assets/archive/sketch-${id}.png`, import.meta.url).href;
+  const relative = `assets/archive/sketch-${id}.png`;
+  return new URL(relative, document.baseURI).href;
 }
 
 const sketchUrls = Array.from({ length: SKETCH_COUNT }, (_, i) => sketchUrl(i + 1));
@@ -200,8 +202,70 @@ function loadSketch(loader, url) {
   });
 }
 
+function addSketchToSphere(sphereGroup, positions, loader, url, index) {
+  return loadSketch(loader, url)
+    .then((texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.generateMipmaps = false;
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+
+      const override = sketchOverride(url);
+      const aspect = texture.image.width / texture.image.height;
+      const span = localPatchSpan(positions, index, SPHERE_RADIUS, sketchUrls.length) * override.scale;
+      const { width, height } = sketchSizeFromSpan(aspect, span);
+      const normal = positions[index].clone().normalize();
+      const rotation = patchRotation(normal, index, positions) + override.rotationOffset;
+      const geometry = createSphericalPatch(
+        normal,
+        SPHERE_RADIUS * 1.001,
+        width,
+        height,
+        rotation
+      );
+      const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.FrontSide,
+      });
+      sphereGroup.add(new THREE.Mesh(geometry, material));
+    })
+    .catch((error) => {
+      console.warn(`Archive sketch failed to load: ${url}`, error);
+    });
+}
+
+function updateSphereBounds(canvas, camera, sphereGroup) {
+  const center = new THREE.Vector3(0, 0, 0);
+  sphereGroup.localToWorld(center);
+
+  const edge = new THREE.Vector3(SPHERE_RADIUS, 0, 0);
+  sphereGroup.localToWorld(edge);
+
+  const toScreen = (point) => {
+    const projected = point.clone().project(camera);
+    return {
+      x: (projected.x * 0.5 + 0.5) * canvas.clientWidth,
+      y: (-projected.y * 0.5 + 0.5) * canvas.clientHeight,
+    };
+  };
+
+  const centerScreen = toScreen(center);
+  const edgeScreen = toScreen(edge);
+  const radius = Math.hypot(edgeScreen.x - centerScreen.x, edgeScreen.y - centerScreen.y);
+
+  window.archiveSphereBounds = {
+    cx: centerScreen.x,
+    cy: centerScreen.y,
+    r: radius,
+  };
+}
+
 async function init() {
   const canvas = document.getElementById("archive-canvas");
+  if (!canvas) return;
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -226,38 +290,6 @@ async function init() {
     opacity: 0.32,
   });
   sphereGroup.add(new THREE.LineSegments(wireGeo, wireMat));
-
-  const loader = new THREE.TextureLoader();
-  const positions = relaxSpherePoints(fibonacciSphere(sketchUrls.length, SPHERE_RADIUS), SPHERE_RADIUS);
-  const textures = await Promise.all(sketchUrls.map((url) => loadSketch(loader, url)));
-
-  textures.forEach((texture, i) => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.generateMipmaps = false;
-    texture.minFilter = THREE.LinearFilter;
-    texture.magFilter = THREE.LinearFilter;
-
-    const override = sketchOverride(sketchUrls[i]);
-    const aspect = texture.image.width / texture.image.height;
-    const span = localPatchSpan(positions, i, SPHERE_RADIUS, sketchUrls.length) * override.scale;
-    const { width, height } = sketchSizeFromSpan(aspect, span);
-    const normal = positions[i].clone().normalize();
-    const rotation = patchRotation(normal, i, positions) + override.rotationOffset;
-    const geometry = createSphericalPatch(
-      normal,
-      SPHERE_RADIUS * 1.001,
-      width,
-      height,
-      rotation
-    );
-    const material = new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.FrontSide,
-    });
-    sphereGroup.add(new THREE.Mesh(geometry, material));
-  });
 
   let dragX = 0;
   let dragY = 0;
@@ -307,9 +339,16 @@ async function init() {
     sphereGroup.rotation.y = dragY + t * 0.08;
     sphereGroup.rotation.x = dragX + Math.sin(t * 0.15) * 0.06;
     renderer.render(scene, camera);
+    updateSphereBounds(canvas, camera, sphereGroup);
   }
 
   animate();
+
+  const loader = new THREE.TextureLoader();
+  const positions = relaxSpherePoints(fibonacciSphere(sketchUrls.length, SPHERE_RADIUS), SPHERE_RADIUS);
+  await Promise.all(
+    sketchUrls.map((url, index) => addSketchToSphere(sphereGroup, positions, loader, url, index))
+  );
 }
 
 init().catch((error) => {
