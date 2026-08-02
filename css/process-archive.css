@@ -7,9 +7,8 @@ body.process-archive-page {
 
 .process-archive {
   --process-thumb: clamp(4.5rem, 7vw, 6.25rem);
-  /* Match space-evenly column spacing for 3 thumbnails per row */
-  --process-col-gap: calc((100vw - 3 * var(--process-thumb)) / 4);
-  --process-row-gap: var(--process-col-gap);
+  /* Inline clamp — multiplying a var() that holds clamp() can invalidate gap in some browsers */
+  --process-col-gap: max(1.5rem, calc((100vw - 3 * clamp(4.5rem, 7vw, 6.25rem)) / 4));
 
   width: 100%;
   min-height: 100vh;
@@ -17,7 +16,10 @@ body.process-archive-page {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--process-row-gap);
+}
+
+.process-archive__row + .process-archive__row {
+  margin-top: var(--process-col-gap);
 }
 
 .process-archive__row {
@@ -49,9 +51,12 @@ body.process-archive-page {
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: space-evenly;
+  justify-content: center;
   align-items: flex-start;
+  gap: var(--process-col-gap);
+  padding-inline: var(--process-col-gap);
   width: 100%;
+  box-sizing: border-box;
 }
 
 .process-archive__cell {
