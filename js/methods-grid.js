@@ -1,6 +1,6 @@
 const imageNumbers = [
   31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 57, 58, 59, 60,
-  61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+  63, 64, 65, 66, 67, 68, 69, 70,
 ];
 
 const categoryByNumber = {
@@ -29,8 +29,6 @@ const categoryByNumber = {
   58: "sculptural",
   59: "realistic",
   60: "realistic",
-  61: "abstract",
-  62: "realistic",
   63: "realistic",
   64: "abstract",
   65: "realistic",

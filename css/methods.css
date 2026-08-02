@@ -23,6 +23,7 @@ body.methods-page {
   justify-content: space-between;
   align-content: space-between;
   min-height: calc(100vh - 3.6rem - var(--methods-gap) * 3);
+  overflow: visible;
 }
 
 .methods__cell {
@@ -31,6 +32,7 @@ body.methods-page {
   align-items: flex-start;
   gap: 0.4rem;
   width: var(--methods-frame);
+  overflow: visible;
 }
 
 .methods__index {
@@ -47,6 +49,7 @@ body.methods-page {
   position: relative;
   width: var(--methods-frame);
   height: var(--methods-frame);
+  overflow: visible;
 }
 
 .methods__figure {
@@ -65,7 +68,7 @@ body.methods-page {
 }
 
 .methods__sticker {
-  --methods-sticker-size: clamp(0.28rem, 0.42vw, 0.38rem);
+  --methods-sticker-size: clamp(0.5rem, 0.9vw, 0.625rem);
   position: absolute;
   right: 0;
   bottom: 0;
@@ -74,7 +77,8 @@ body.methods-page {
   border-radius: 50%;
   transform: translate(50%, 50%);
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 
 .methods__sticker--sketches {
