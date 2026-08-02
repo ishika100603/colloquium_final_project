@@ -15,12 +15,12 @@ const categoryByNumber = {
   40: "realistic",
   41: "realistic",
   42: "realistic",
-  43: "abstract",
+  43: "abstracts",
   45: "sculptural",
   46: "sculptural",
   47: "sculptural",
   48: "sculptural",
-  49: "abstract",
+  49: "abstracts",
   50: "realistic",
   51: "sculptural",
   52: "realistic",
@@ -30,24 +30,34 @@ const categoryByNumber = {
   59: "realistic",
   60: "realistic",
   63: "realistic",
-  64: "abstract",
+  64: "abstracts",
   65: "realistic",
   66: "realistic",
-  67: "abstract",
-  68: "abstract",
-  69: "abstract",
+  67: "abstracts",
+  68: "abstracts",
+  69: "abstracts",
   70: "realistic",
 };
 
 const grid = document.getElementById("methods-grid");
 
 function getCategory(number) {
-  return categoryByNumber[number] || "abstract";
+  return categoryByNumber[number] || "abstracts";
+}
+
+function scheduleProjectionUpdate() {
+  if (!window.MethodsProjections) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      window.MethodsProjections.update(grid);
+    });
+  });
 }
 
 imageNumbers.forEach((number, index) => {
   const cell = document.createElement("article");
   cell.className = "methods__cell";
+  cell.dataset.category = getCategory(number);
 
   const label = document.createElement("p");
   label.className = "methods__index";
@@ -65,14 +75,17 @@ imageNumbers.forEach((number, index) => {
   img.loading = index < 14 ? "eager" : "lazy";
   img.draggable = false;
 
-  const sticker = document.createElement("span");
-  sticker.className = `methods__sticker methods__sticker--${getCategory(number)}`;
-  sticker.setAttribute("aria-hidden", "true");
-
   figure.appendChild(img);
   figureWrap.appendChild(figure);
-  figureWrap.appendChild(sticker);
   cell.appendChild(label);
   cell.appendChild(figureWrap);
   grid.appendChild(cell);
+
+  if (!img.complete) {
+    img.addEventListener("load", scheduleProjectionUpdate, { once: true });
+  }
 });
+
+scheduleProjectionUpdate();
+window.addEventListener("resize", scheduleProjectionUpdate);
+window.addEventListener("load", scheduleProjectionUpdate);
