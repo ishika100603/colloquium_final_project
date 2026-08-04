@@ -6,9 +6,9 @@ body.process-archive-page {
 }
 
 .process-archive {
-  --process-thumb: clamp(4.5rem, 7vw, 6.25rem);
+  --process-thumb: clamp(12.6rem, 18.9vw, 17.85rem);
   /* Inline clamp — multiplying a var() that holds clamp() can invalidate gap in some browsers */
-  --process-col-gap: max(1.5rem, calc((100vw - 3 * clamp(4.5rem, 7vw, 6.25rem)) / 4));
+  --process-col-gap: max(1.5rem, calc((100vw - 3 * clamp(12.6rem, 18.9vw, 17.85rem)) / 4));
 
   width: 100%;
   min-height: 100vh;
@@ -25,6 +25,7 @@ body.process-archive-page {
 .process-archive__row {
   position: relative;
   width: 100%;
+  overflow: visible;
 }
 
 .process-archive__projection {
@@ -38,13 +39,13 @@ body.process-archive-page {
 }
 
 .process-archive__projection line {
-  stroke: rgba(255, 255, 255, 0.32);
-  stroke-width: 0.5;
-  stroke-dasharray: 1.5 3.5;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
 }
 
 .process-archive__projection rect {
-  fill: rgba(255, 255, 255, 0.68);
+  fill: rgba(255, 255, 255, 0.82);
 }
 
 .process-archive__track {
@@ -57,15 +58,27 @@ body.process-archive-page {
   padding-inline: var(--process-col-gap);
   width: 100%;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .process-archive__cell {
+  position: relative;
   margin: 0;
   width: var(--process-thumb);
   height: var(--process-thumb);
   flex: 0 0 var(--process-thumb);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.04);
+  cursor: zoom-in;
+  z-index: 1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.1s;
+}
+
+.process-archive__cell:hover,
+.process-archive__cell:focus-within {
+  z-index: 20;
+  transform: scale(1.75);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
 }
 
 .process-archive__cell img {
@@ -74,4 +87,16 @@ body.process-archive-page {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-archive__cell {
+    transition: none;
+  }
+
+  .process-archive__cell:hover,
+  .process-archive__cell:focus-within {
+    transform: scale(1.2);
+  }
 }

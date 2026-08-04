@@ -55,14 +55,14 @@
   function addRandomDots(nodes, segments, rng) {
     if (!segments.length) return;
 
-    const dotCount = 6 + Math.floor(rng() * 6);
+    const dotCount = 14 + Math.floor(rng() * 10);
 
     for (let i = 0; i < dotCount; i += 1) {
       const segment = segments[Math.floor(rng() * segments.length)];
       const t = 0.05 + rng() * 0.9;
       const x = segment.x1 + (segment.x2 - segment.x1) * t;
       const y = segment.y1 + (segment.y2 - segment.y1) * t;
-      const size = 1.8 + rng() * 1.4;
+      const size = 9 + rng() * 6;
       nodes.push(createSquare(x, y, size));
     }
   }

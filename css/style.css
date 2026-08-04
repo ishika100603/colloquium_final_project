@@ -16,7 +16,7 @@ body {
   overflow: hidden;
   font-family: "Gill Sans", "Gill Sans MT", "AirSpace-Light Light", "Helvetica Neue", sans-serif;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,6 +24,14 @@ body {
   --page-margin: 3.5rem;
   --page-top-offset: 3.5rem;
   --content-height: calc(100dvh - var(--page-top-offset) - (var(--page-margin) * 2));
+  --text-strong: rgba(255, 255, 255, 0.96);
+  --text-title: rgba(255, 255, 255, 0.92);
+  --text-body: rgba(255, 255, 255, 0.86);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.68);
+  --text-nav: rgba(255, 255, 255, 0.72);
+  --text-nav-hover: rgba(255, 255, 255, 0.92);
+  --text-nav-active: rgba(255, 255, 255, 0.96);
 }
 
 /* ── Top bar — always visible ── */
@@ -55,16 +63,16 @@ body {
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-nav);
   transition: color 0.2s ease;
 }
 
 .topbar__link:hover {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-nav-hover);
 }
 
 .topbar__link--active {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-nav-active);
 }
 
 /* ── Page layout ── */
@@ -89,7 +97,7 @@ body {
   letter-spacing: 0.08em;
   text-align: left;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-title);
   opacity: 0;
   animation: emerge 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -122,12 +130,12 @@ body {
 }
 
 .questions__text {
-  font-size: 0.6875rem;
+  font-size: clamp(0.75rem, 0.92vw, 0.8125rem);
   font-weight: 300;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
   text-align: right;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-secondary);
 }
 
 @keyframes emerge {
@@ -162,7 +170,7 @@ body {
   }
 
   .questions__text {
-    font-size: 0.5625rem;
+    font-size: 0.6875rem;
   }
 }
 

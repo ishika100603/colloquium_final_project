@@ -6,6 +6,22 @@ body.outline-page {
   position: fixed;
   inset: 0;
   z-index: 1;
+}
+
+.outline__viewport {
+  height: 100%;
+  overflow: hidden;
+}
+
+.outline__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.outline__slide {
+  flex: 0 0 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,23 +29,48 @@ body.outline-page {
   box-sizing: border-box;
 }
 
-.outline__list {
-  list-style: none;
+.outline__item {
   margin: 0;
-  padding: 0;
-  max-width: 42rem;
+  max-width: 54rem;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
+  font-size: clamp(1.5rem, 2.025vw, 1.78125rem);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--text-body);
 }
 
-.outline__item {
-  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+.outline__nav {
+  position: fixed;
+  bottom: 1.75rem;
+  z-index: 12;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.25rem;
   font-weight: 300;
-  line-height: 1.65;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.58);
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.outline__nav:hover:not(:disabled) {
+  color: var(--text-nav-hover);
+}
+
+.outline__nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.outline__nav--prev {
+  left: 1.75rem;
+}
+
+.outline__nav--next {
+  right: 1.75rem;
 }
 
 @media (max-width: 640px) {
@@ -41,11 +82,33 @@ body.outline-page {
     position: relative;
     inset: auto;
     min-height: 100dvh;
-    align-items: flex-start;
-    padding-top: calc(var(--page-top-offset) + var(--page-margin));
   }
 
-  .outline__list {
-    gap: 1.75rem;
+  .outline__viewport,
+  .outline__track,
+  .outline__slide {
+    height: auto;
+    min-height: auto;
+  }
+
+  .outline__track {
+    flex-direction: column;
+    transform: none !important;
+  }
+
+  .outline__slide {
+    flex: none;
+    min-height: 100dvh;
+    padding: calc(var(--page-top-offset) + var(--page-margin)) var(--page-margin) var(--page-margin);
+  }
+
+  .outline__nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline__track {
+    transition: none;
   }
 }

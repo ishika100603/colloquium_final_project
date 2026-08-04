@@ -42,6 +42,11 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
+  if (window.outlinePager?.handleKey?.(event)) {
+    event.preventDefault();
+    return;
+  }
+
   const links = getPageLinks();
   const index = getActivePageIndex(links);
   const target = index >= 0 ? links[index + direction] : null;

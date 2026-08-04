@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Outline</title>
+    <title>Reflections</title>
     <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/4442ed0782cdc0ca2046d2e2aa26eb63?family=AirSpace-Light+Light" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/outline.css" />
+    <link rel="stylesheet" href="css/outline.css?v=2" />
   </head>
   <body class="outline-page">
     <header class="topbar">
@@ -16,23 +16,38 @@
         <a href="community-of-practice.html" class="topbar__link">Community of Practice</a>
         <a href="historical-lineage.html" class="topbar__link">Historical Lineage</a>
         <a href="methods.html" class="topbar__link">Methods</a>
-        <a href="process-archive.html" class="topbar__link">Process Archive</a>
-        <a href="project-outline.html" class="topbar__link topbar__link--active">Project Outline</a>
+        <a href="process-archive.html" class="topbar__link">Process</a>
+        <a href="project-outline.html" class="topbar__link topbar__link--active">Reflections</a>
         <a href="archive.html" class="topbar__link">Archive</a>
       </nav>
     </header>
 
     <main class="outline">
-      <ol class="outline__list">
-        <li class="outline__item">Can an artist continue producing after they stop producing?</li>
-        <li class="outline__item">Can a model develop an aesthetic direction I never consciously created?</li>
-        <li class="outline__item">Instead of using the archive as training data, make it physically visible.</li>
-        <li class="outline__item">studying the &ldquo;forgetting&rdquo; instead of the &ldquo;learning&rdquo;.</li>
-        <li class="outline__item">Instead of generating art, train a model to critique your archive.</li>
-        <li class="outline__item">Personal AI Studio: A collaborative ecosystem of specialized AI agents including an Archivist, Researcher, Generator, Critic, Curator, and Historian, collectively simulating the different roles within a creative practice.</li>
-      </ol>
+      <div class="outline__viewport">
+        <div class="outline__track">
+          <section class="outline__slide" aria-label="Reflection 1">
+            <p class="outline__item">Can an artist continue producing after they stop producing?</p>
+          </section>
+          <section class="outline__slide" aria-label="Reflection 2">
+            <p class="outline__item">Can a model develop an aesthetic direction I never consciously created?</p>
+          </section>
+          <section class="outline__slide" aria-label="Reflection 3">
+            <p class="outline__item">Can we study the &ldquo;forgetting&rdquo; instead of the &ldquo;learning&rdquo;?</p>
+          </section>
+          <section class="outline__slide" aria-label="Reflection 4">
+            <p class="outline__item">Can I train a model to critique my archive, instead of generating art?</p>
+          </section>
+          <section class="outline__slide" aria-label="Reflection 5">
+            <p class="outline__item">What if a creative practice could be simulated by a team of specialized AI agents, an Archivist, Researcher, Generator, Critic, Curator, and Historian, each handling a different role?</p>
+          </section>
+        </div>
+      </div>
+
+      <button class="outline__nav outline__nav--prev" type="button" aria-label="Previous reflection">←</button>
+      <button class="outline__nav outline__nav--next" type="button" aria-label="Next reflection">→</button>
     </main>
 
+    <script src="js/outline-slider.js"></script>
     <script src="js/site-nav.js"></script>
   </body>
 </html>

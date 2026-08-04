@@ -8,9 +8,9 @@ const RED_FONT_SIZE = 10.5;
 const WORD_GAP = "   ·   ";
 const SCROLL_SPEED = 42;
 const RED_SCROLL_SPEED = 36;
-const TEXT_COLOR = "rgba(255, 255, 255, 0.42)";
-const RED_TEXT_COLOR = "rgba(215, 68, 68, 0.62)";
-const RED_OUTGOING_COLOR = "rgba(255, 108, 108, 0.92)";
+const TEXT_COLOR = "rgba(255, 255, 255, 0.78)";
+const RED_TEXT_COLOR = "rgba(255, 48, 48, 1)";
+const RED_OUTGOING_COLOR = "rgba(255, 170, 170, 1)";
 const PATH_MARGIN = 96;
 
 function splitRows(words, count) {

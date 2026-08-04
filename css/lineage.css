@@ -88,7 +88,7 @@ body.lineage-page--historical .lineage__figure--book img {
   font-weight: 300;
   line-height: 1.45;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--text-title);
 }
 
 .lineage__meta {
@@ -96,7 +96,7 @@ body.lineage-page--historical .lineage__figure--book img {
   font-weight: 300;
   line-height: 1.65;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--text-secondary);
 }
 
 .lineage__meta p {
@@ -105,7 +105,7 @@ body.lineage-page--historical .lineage__figure--book img {
 
 .lineage__meta strong {
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--text-body);
 }
 
 .lineage__projection {
@@ -119,20 +119,20 @@ body.lineage-page--historical .lineage__figure--book img {
 }
 
 .lineage__projection line {
-  stroke: rgba(255, 255, 255, 0.32);
-  stroke-width: 0.5;
+  stroke: rgba(255, 255, 255, 0.62);
+  stroke-width: 0.75;
   stroke-dasharray: 1.5 3.5;
 }
 
 body.lineage-page--community .lineage__projection line {
-  stroke: rgba(255, 255, 255, 0.32);
-  stroke-width: 0.5;
+  stroke: rgba(255, 255, 255, 0.62);
+  stroke-width: 0.75;
   stroke-dasharray: 1.5 3.5;
 }
 
 body.lineage-page--historical .lineage__projection line {
-  stroke: rgba(220, 220, 220, 0.62);
-  stroke-width: 0.5;
+  stroke: rgba(230, 230, 230, 0.82);
+  stroke-width: 0.75;
   stroke-dasharray: 1.5 3.5;
 }
 
@@ -146,13 +146,13 @@ body.lineage-page--historical .lineage__projection line {
   font-size: 1.25rem;
   font-weight: 300;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--text-muted);
   cursor: pointer;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .lineage__nav:hover:not(:disabled) {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-nav-hover);
 }
 
 .lineage__nav:disabled {

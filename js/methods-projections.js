@@ -65,40 +65,40 @@ window.MethodsProjections = {
         y = box.top;
         nodes.push(createLine(0, y, x, y));
         nodes.push(createLine(x, 0, x, y));
-        nodes.push(createSquare(0, y, 2.2));
-        nodes.push(createSquare(x * 0.5, y, 2));
-        nodes.push(createSquare(x, 0, 2.2));
-        nodes.push(createSquare(x, y * 0.5, 2));
+        nodes.push(createSquare(0, y, 11.7));
+        nodes.push(createSquare(x * 0.5, y, 10.5));
+        nodes.push(createSquare(x, 0, 11.7));
+        nodes.push(createSquare(x, y * 0.5, 10.5));
       } else if (corner === "tr") {
         x = box.right;
         y = box.top;
         nodes.push(createLine(x, y, width, y));
         nodes.push(createLine(x, 0, x, y));
-        nodes.push(createSquare(width, y, 2.2));
-        nodes.push(createSquare(x + (width - x) * 0.5, y, 2));
-        nodes.push(createSquare(x, 0, 2.2));
-        nodes.push(createSquare(x, y * 0.5, 2));
+        nodes.push(createSquare(width, y, 11.7));
+        nodes.push(createSquare(x + (width - x) * 0.5, y, 10.5));
+        nodes.push(createSquare(x, 0, 11.7));
+        nodes.push(createSquare(x, y * 0.5, 10.5));
       } else if (corner === "bl") {
         x = box.left;
         y = box.bottom;
         nodes.push(createLine(0, y, x, y));
         nodes.push(createLine(x, y, x, height));
-        nodes.push(createSquare(0, y, 2.2));
-        nodes.push(createSquare(x * 0.5, y, 2));
-        nodes.push(createSquare(x, height, 2.2));
-        nodes.push(createSquare(x, y + (height - y) * 0.5, 2));
+        nodes.push(createSquare(0, y, 11.7));
+        nodes.push(createSquare(x * 0.5, y, 10.5));
+        nodes.push(createSquare(x, height, 11.7));
+        nodes.push(createSquare(x, y + (height - y) * 0.5, 10.5));
       } else {
         x = box.right;
         y = box.bottom;
         nodes.push(createLine(x, y, width, y));
         nodes.push(createLine(x, y, x, height));
-        nodes.push(createSquare(width, y, 2.2));
-        nodes.push(createSquare(x + (width - x) * 0.5, y, 2));
-        nodes.push(createSquare(x, height, 2.2));
-        nodes.push(createSquare(x, y + (height - y) * 0.5, 2));
+        nodes.push(createSquare(width, y, 11.7));
+        nodes.push(createSquare(x + (width - x) * 0.5, y, 10.5));
+        nodes.push(createSquare(x, height, 11.7));
+        nodes.push(createSquare(x, y + (height - y) * 0.5, 10.5));
       }
 
-      nodes.push(createSquare(x, y, 2.5));
+      nodes.push(createSquare(x, y, 12.75));
     });
 
     svg.replaceChildren(...nodes);

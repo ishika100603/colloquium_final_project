@@ -30,6 +30,7 @@ body:has(.archive) .topbar__nav {
   opacity: 1;
   font-size: 0.875rem;
   line-height: 1.45;
+  color: var(--text-title);
   pointer-events: none;
 }
 
@@ -47,7 +48,7 @@ body:has(.archive) .topbar__nav {
   line-height: 1.65;
   letter-spacing: 0.02em;
   text-align: left;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-secondary);
 }
 
 .archive {

@@ -22,8 +22,8 @@
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
-      img.width = 160;
-      img.height = 160;
+      img.width = 336;
+      img.height = 336;
 
       figure.appendChild(img);
       track.appendChild(figure);
